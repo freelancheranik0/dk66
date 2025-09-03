@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            background-color: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header .close-btn {
+            font-size: 24px;
+            color: #bbb;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+            flex-grow: 1;
+            padding-bottom: 70px;
+        }
+
+        .menu-list-section {
+            background-color: #222;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .menu-list-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .menu-list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-list-item:hover {
+            background-color: #2a2a2a;
+        }
+
+        .menu-list-item i {
+            width: 30px;
+            font-size: 18px;
+            color: #ffd700;
+        }
+
+        .menu-list-item span {
+            flex-grow: 1;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #222;
+        }
+        .bottom-nav a {
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            text-decoration: none;
+        }
+        .bottom-nav a.active {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .bottom-nav a i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Menu</h1>
+        <a href="dashboard.html" class="close-btn">&times;</a>
+    </div>
+
+    <div class="container">
+        <div class="menu-list-section">
+            <div class="menu-list-item" onclick="goToPage('deposit.html')">
+                <i class="fas fa-wallet"></i>
+                <span>Deposit</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('withdrawal.html')">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>Withdrawal</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('transaction-records.html')">
+                <i class="fas fa-history"></i>
+                <span>Transaction Records</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('betting-records.html')">
+                <i class="fas fa-receipt"></i>
+                <span>Betting Records</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('promotions.html')">
+                <i class="fas fa-gift"></i>
+                <span>Promotions</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('my-referral.html')">
+                <i class="fas fa-user-friends"></i>
+                <span>My Referral</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('live-support.html')">
+                <i class="fas fa-life-ring"></i>
+                <span>Live Support</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Log out</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="menu.html" class="active"><i class="fas fa-bars"></i><br>Menu</a>
+        <a href="casino.html"><i class="fas fa-dice-one"></i><br>Casino</a>
+        <a href="slots.html"><i class="fas fa-gem"></i><br>Slots</a>
+        <a href="deposit.html"><i class="fas fa-wallet"></i><br>Deposit</a>
+        <a href="profile.html"><i class="fas fa-user"></i><br>Profile</a>
+    </div>
+
+    <script>
+        function goToPage(page) {
+            window.location.href = page;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('username');
+            alert('Logged out successfully!');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

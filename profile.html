@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+            flex-grow: 1;
+            padding-bottom: 70px; /* Adjust for bottom nav */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            background-color: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header .close-btn {
+            font-size: 24px;
+            color: #bbb;
+            text-decoration: none;
+        }
+
+        /* User Info Section */
+        .user-info-section {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-details {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .profile-pic {
+            width: 60px;
+            height: 60px;
+            background-color: #ff9900;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .user-text {
+            flex-grow: 1;
+        }
+
+        .user-text .name {
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .user-text .username {
+            font-size: 14px;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .user-text .signup-date {
+             font-size: 12px;
+             color: #aaa;
+        }
+
+        .copy-icon {
+            font-size: 14px;
+            cursor: pointer;
+            color: #ff9900;
+        }
+
+        .buttons-row {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .buttons-row button {
+            width: 50%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .withdrawal-btn {
+            background-color: #555;
+            color: #fff;
+        }
+        
+        .deposit-btn {
+            background-color: #ff9900;
+            color: #1a1a1a;
+        }
+
+        /* Wallet Section */
+        .wallet-section {
+            background-color: #222;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .wallet-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #444;
+        }
+
+        .wallet-item:last-child {
+            border-bottom: none;
+        }
+
+        .wallet-item .icon {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        
+        .wallet-item .text {
+            flex-grow: 1;
+            font-weight: bold;
+        }
+
+        .wallet-item .balance {
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .eye-icon {
+            cursor: pointer;
+        }
+        
+        .vip-info {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #bbb;
+        }
+        
+        .vip-info .vip-level {
+            background-color: #8a2be2;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        /* Menu List Section */
+        .menu-list-section {
+            background-color: #222;
+            border-radius: 10px;
+        }
+        .menu-list-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .menu-list-item:hover {
+            background-color: #2a2a2a;
+        }
+        
+        .menu-list-item i {
+            width: 30px;
+            font-size: 18px;
+            color: #ffd700;
+        }
+        
+        .menu-list-item span {
+            flex-grow: 1;
+        }
+
+        /* Log out Button */
+        .logout-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff416c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #222;
+        }
+        .bottom-nav a {
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            text-decoration: none;
+        }
+        .bottom-nav a.active {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .bottom-nav a i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Profile</h1>
+        <a href="dashboard.html" class="close-btn">&times;</a>
+    </div>
+
+    <div class="container">
+        <div class="user-info-section">
+            <div class="user-details">
+                <div class="profile-pic">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-text">
+                    <div class="name">
+                        <span id="user-fullname">Loading...</span>
+                        <i class="far fa-copy copy-icon"></i>
+                    </div>
+                    <div class="username">
+                        Username: <span id="user-username">Loading...</span>
+                        <i class="far fa-copy copy-icon"></i>
+                    </div>
+                    <div class="signup-date">
+                        Sign up date: <span id="user-signup-date">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="buttons-row">
+                <button class="withdrawal-btn">Withdrawal</button>
+                <button class="deposit-btn">Deposit</button>
+            </div>
+        </div>
+
+        <div class="wallet-section">
+            <div class="wallet-item">
+                <i class="fas fa-wallet icon"></i>
+                <span class="text">Main wallet</span>
+                <div class="balance">
+                    <span id="main-balance">৳ **********</span>
+                    <i class="fas fa-eye-slash eye-icon" onclick="toggleBalance()"></i>
+                </div>
+            </div>
+            <div class="wallet-item">
+                <i class="fas fa-star icon"></i>
+                <span class="text">VIP Points</span>
+                <div class="balance">
+                    <span id="vip-points">**********</span>
+                    <div class="vip-info">
+                        <span class="vip-level" id="vip-level">Loading...</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-list-section">
+            <div class="menu-list-item" onclick="goToPage('notifications.html')">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('personal-info.html')">
+                <i class="fas fa-user-circle"></i>
+                <span>Personal info</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('login-security.html')">
+                <i class="fas fa-lock"></i>
+                <span>Login & Security</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('verification.html')">
+                <i class="fas fa-check-circle"></i>
+                <span>Verification</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('transaction-records.html')">
+                <i class="fas fa-history"></i>
+                <span>Transaction records</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('betting-records.html')">
+                <i class="fas fa-receipt"></i>
+                <span>Betting records</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('turnover.html')">
+                <i class="fas fa-retweet"></i>
+                <span>Turnover</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('my-vip.html')">
+                <i class="fas fa-trophy"></i>
+                <span>My VIP</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="menu-list-item" onclick="goToPage('my-referral.html')">
+                <i class="fas fa-user-friends"></i>
+                <span>My referral</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Log out</button>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="menu.html"><i class="fas fa-bars"></i><br>Menu</a>
+        <a href="casino.html"><i class="fas fa-dice-one"></i><br>Casino</a>
+        <a href="slots.html"><i class="fas fa-gem"></i><br>Slots</a>
+        <a href="deposit.html"><i class="fas fa-wallet"></i><br>Deposit</a>
+        <a href="profile.html" class="active"><i class="fas fa-user"></i><br>Profile</a>
+    </div>
+
+    <script>
+        // প্রোফাইল ডেটা লোড করার ফাংশন
+        async function fetchUserProfile() {
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5000/api/profile', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Failed to fetch user data');
+                }
+
+                const user = await response.json();
+
+                document.getElementById('user-fullname').innerText = user.fullName;
+                document.getElementById('user-username').innerText = user.username;
+                document.getElementById('user-signup-date').innerText = new Date(user.signupDate).toLocaleDateString('en-GB');
+                
+                const mainBalanceSpan = document.getElementById('main-balance');
+                mainBalanceSpan.dataset.balance = user.balance.toFixed(2);
+                mainBalanceSpan.innerText = `৳ **********`;
+                
+                document.getElementById('vip-points').innerText = user.vipPoints;
+                document.getElementById('vip-level').innerText = user.vipLevel;
+
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                document.getElementById('user-fullname').innerText = 'Error';
+                document.getElementById('user-username').innerText = 'Error';
+                document.getElementById('user-signup-date').innerText = 'Error';
+            }
+        }
+
+        fetchUserProfile();
+
+        function toggleBalance() {
+            const balanceSpan = document.getElementById('main-balance');
+            const eyeIcon = document.querySelector('.eye-icon');
+            
+            if (eyeIcon.classList.contains('fa-eye-slash')) {
+                const actualBalance = balanceSpan.dataset.balance;
+                balanceSpan.innerText = `৳ ${actualBalance}`;
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            } else {
+                balanceSpan.innerText = `৳ **********`;
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('username');
+            alert('Logged out successfully!');
+            window.location.href = 'index.html';
+        }
+
+        function goToPage(page) {
+            window.location.href = page;
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        document.querySelectorAll('.copy-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                const parent = e.target.closest('.user-text > div');
+                if (parent.classList.contains('name')) {
+                    copyText(document.getElementById('user-fullname').innerText);
+                } else if (parent.classList.contains('username')) {
+                    copyText(document.getElementById('user-username').innerText);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

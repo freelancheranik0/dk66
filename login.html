@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEET999 - লগইন ও রেজিস্ট্রেশন</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+    :root {
+        --primary-color: #00bfff;
+        --background-color: #1a1a2e;
+        --card-color: #242846;
+        --text-color: #fff;
+        --form-bg-color: #161a33;
+    }
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-y: auto; /* এই লাইনটি যোগ করা হয়েছে */
+        position: relative;
+    }
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(#3a405a 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.2;
+        z-index: -1;
+    }
+    .container {
+        width: 90%;
+        max-width: 450px;
+        background: var(--card-color);
+        padding: 2.5rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        position: relative;
+        z-index: 10;
+    }
+    .logo {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 2rem;
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+        animation: pulse 2s infinite alternate;
+    }
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.4);
+        }
+        100% {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.9);
+        }
+    }
+    .form-toggle {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        background: var(--form-bg-color);
+        border-radius: 50px;
+        box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+        padding: 5px;
+    }
+    .toggle-btn {
+        flex: 1;
+        padding: 10px 0;
+        border: none;
+        background: transparent;
+        color: var(--text-color);
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .toggle-btn.active {
+        background: var(--primary-color);
+        color: var(--background-color);
+        box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+    }
+    .form-container {
+        display: none;
+        transition: all 0.5s ease-in-out;
+    }
+    .form-container.active {
+        display: block;
+        animation: fadeIn 0.5s forwards;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .form-group {
+        margin-bottom: 1rem;
+        text-align: left;
+    }
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        color: #b0b0d0;
+    }
+    .input-field {
+        width: 100%;
+        padding: 12px 15px;
+        background: var(--form-bg-color);
+        border: 1px solid #3a405a;
+        color: var(--text-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+    .input-field:focus {
+        outline: none;
+        border-color: var(--primary-color);
+    }
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: var(--primary-color);
+        color: var(--background-color);
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 0.3rem;
+        box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4);
+    }
+    .submit-btn:hover {
+        background: #0099e6;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(0, 191, 255, 0.6);
+    }
+    @media (max-width: 480px) {
+        .container { padding: 1.5rem; }
+        .logo { font-size: 2.5rem; }
+        .form-toggle { flex-direction: column; }
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo">ZEET999</h1>
+        <div class="form-toggle">
+            <button class="toggle-btn active" onclick="showForm('login-form')">লগইন</button>
+            <button class="toggle-btn" onclick="showForm('register-form')">রেজিস্ট্রেশন</button>
+        </div>
+        <div id="login-form" class="form-container active">
+            <form id="loginForm">
+                <div class="form-group">
+    <label for="login-username">ইমেইল</label>
+    <input type="email" id="login-username" class="input-field" placeholder="আপনার ইমেইল দিন" required>
+</div>
+                <div class="form-group">
+                    <label for="login-password">পাসওয়ার্ড</label>
+                    <input type="password" id="login-password" class="input-field" placeholder="আপনার পাসওয়ার্ড দিন" required>
+                </div>
+                <button type="submit" class="submit-btn">লগইন</button>
+            </form>
+        </div>
+        <div id="register-form" class="form-container">
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="register-username">ইউজারনেম</label>
+                    <input type="text" id="register-username" class="input-field" placeholder="একটি ইউজারনেম দিন" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">ইমেইল</label>
+                    <input type="email" id="register-email" class="input-field" placeholder="আপনার ইমেইল দিন" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">পাসওয়ার্ড</label>
+                    <input type="password" id="register-password" class="input-field" placeholder="একটি পাসওয়ার্ড দিন" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">পাসওয়ার্ড নিশ্চিত করুন</label>
+                    <input type="password" id="register-confirm-password" class="input-field" placeholder="পাসওয়ার্ড নিশ্চিত করুন" required>
+                </div>
+                <button type="submit" class="submit-btn">রেজিস্ট্রেশন</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    function showForm(formId) {
+        document.querySelectorAll('.form-container').forEach(form => form.classList.remove('active'));
+        document.getElementById(formId).classList.add('active');
+        document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`[onclick="showForm('${formId}')"]`).classList.add('active');
+    }
+
+    // রেজিস্ট্রেশন
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const username = document.getElementById('register-username').value.trim();
+        const email = document.getElementById('register-email').value.trim();
+        const password = document.getElementById('register-password').value;
+        const confirmPassword = document.getElementById('register-confirm-password').value;
+
+        if (password !== confirmPassword) {
+            alert('পাসওয়ার্ড দুটি মেলেনি।');
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:5000/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName: username, username, email, password })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert('রেজিস্ট্রেশন সফল হয়েছে! এখন লগইন করুন।');
+                showForm('login-form');
+            } else {
+                alert(data.message || 'রেজিস্ট্রেশন ব্যর্থ হয়েছে।');
+            }
+        } catch (error) {
+            alert('সার্ভারের সাথে সংযোগ সমস্যা: ' + error.message);
+        }
+    });
+
+    // লগইন
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        try {
+            // এখানে ব্যাকএন্ডে email লাগে, তাই username কে email ধরলাম
+            const response = await fetch('http://localhost:5000/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: username, password })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('username', data.username);
+                alert('লগইন সফল হয়েছে!');
+                window.location.href = 'dashboard.html';
+            } else {
+                alert(data.message || 'লগইন ব্যর্থ হয়েছে।');
+            }
+        } catch (error) {
+            alert('সার্ভারের সাথে সংযোগ সমস্যা: ' + error.message);
+        }
+    });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>পেমেন্ট সার্ভিস</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<div class="payment-card">
+    <div class="header">
+        <div class="header-text">
+            <span>BDT <span id="amountDisplay">0.00</span></span><br>
+            <small>সেন্ড মানির করুন। কম বা বেশি সেন্ড মানির করবেন না</small>
+        </div>
+        <div class="pay-service-tag">
+            <i class="fas fa-wallet"></i> PAY SERVICE
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="important-note">
+            <i class="fas fa-exclamation-triangle"></i>
+            আপনি যদি টাকার পরিমাণ পরিবর্তন করেন (BDT <span id="amountDisplay2">0.00</span>), আপনি ক্রেডিট পেতে সক্ষম হবেন না।
+        </div>
+
+        <div class="deposit-info-box" id="depositBox">
+        </div>
+
+        <div class="form-group">
+            <label for="walletNumber"><i class="fas fa-mobile-alt"></i> Wallet No *</label>
+            <div class="wallet-number-container">
+                <input type="text" id="walletNumber" value="" readonly />
+                <button class="copy-btn" onclick="copyWalletNumber()"><i class="fas fa-copy"></i></button>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="trxidInput"><i class="fas fa-id-card"></i> সেন্ড মানির TrxID নাম্বারটি লিখুন <span>(প্রয়োজনীয়)</span></label>
+            <input type="text" id="trxidInput" placeholder="আপনার ট্রানজেকশন আইডি লিখুন" />
+            <div class="error-message" id="trxWarning" style="display:none;">
+                TrxID অবশ্যই পূরণ করতে হবে!
+            </div>
+        </div>
+
+        <button class="submit-btn" onclick="submitPayment()">নিশ্চিত</button>
+
+        <div class="warning-section">
+            <h4>সতর্কতা:</h4>
+            <ul>
+                <li><i class="fas fa-arrow-right"></i> <strong>লেনদেন আইডি সঠিকভাবে পূরণ করতে হবে</strong>, অন্যথায় ফ্লোর ব্যর্থ হবে!</li>
+                <li><i class="fas fa-arrow-right"></i> অনুগ্রহ করে নিশ্চিত হয়ে নিন যে আপনি সঠিক deposit ওয়ালেটে সেন্ড মানির করছেন।</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    let walletNumbers = {};
+    
+    async function fetchWalletNumbers() {
+        try {
+            const response = await fetch('http://localhost:5000/api/wallets');
+            walletNumbers = await response.json();
+        } catch (error) {
+            console.error('Failed to fetch wallet numbers from server:', error);
+            walletNumbers = {
+                Bkash: [' 01715616498', '01328924004 '],
+                Nagad: [' 01328924004', ' 01715616498 ', ]
+            };
+        }
+    }
+
+    function getParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    window.onload = async () => {
+        await fetchWalletNumbers();
+
+        const method = getParam('method') || 'Bkash';
+        const amount = getParam('amount') || '0';
+
+        document.getElementById('amountDisplay').innerText = parseFloat(amount).toFixed(2);
+        document.getElementById('amountDisplay2').innerText = parseFloat(amount).toFixed(2);
+
+        const depositBox = document.getElementById('depositBox');
+        let imgSrc = '';
+        if(method.toLowerCase() === 'bkash') {
+            imgSrc = 'bkash.png';
+        } else if(method.toLowerCase() === 'nagad') {
+            imgSrc = 'nagad.png';
+        } else {
+            imgSrc = ''; 
+        }
+        depositBox.innerHTML = `<img src="${imgSrc}" alt="${method}" /><span>${method} Deposit</span>`;
+
+        const walletArr = walletNumbers[method] || [];
+        if (walletArr.length > 0) {
+            const randIndex = Math.floor(Math.random() * walletArr.length);
+            const walletNum = walletArr[randIndex];
+            document.getElementById('walletNumber').value = walletNum;
+        } else {
+            document.getElementById('walletNumber').value = 'N/A';
+        }
+    };
+
+    function copyWalletNumber() {
+        const walletNumber = document.getElementById('walletNumber');
+        walletNumber.select();
+        walletNumber.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        alert("ওয়ালেট নাম্বার কপি করা হয়েছে: " + walletNumber.value);
+    }
+
+    async function submitPayment() {
+        const trxid = document.getElementById('trxidInput').value.trim();
+        if (!trxid) {
+            document.getElementById('trxWarning').style.display = 'block';
+            return;
+        } else {
+            document.getElementById('trxWarning').style.display = 'none';
+        }
+
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert('Please log in to submit a deposit request.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const method = getParam('method') || 'Bkash';
+        const channel = getParam('channel') || 'MJLPAY';
+        const amount = parseFloat(getParam('amount')) || 0;
+        const walletNumber = document.getElementById('walletNumber').value;
+        
+        const depositData = {
+            method: method,
+            channel: channel,
+            amount: amount,
+            trxid: trxid,
+            walletNumber: walletNumber
+        };
+
+        try {
+            const response = await fetch('http://localhost:5000/api/deposit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(depositData)
+            });
+            
+            const result = await response.json();
+
+            if (response.ok) {
+                alert(result.message);
+                // পেমেন্ট নিশ্চিত হওয়ার পর ব্যবহারকারীকে অন্য পেজে নিয়ে যেতে পারেন।
+                // window.location.href = 'profile.html';
+            } else {
+                alert('Error: ' + result.message);
+            }
+
+        } catch (error) {
+            console.error('Error submitting deposit:', error);
+            alert('An unexpected error occurred. Please try again later.');
+        }
+    }
+</script>
+
+</body>
+</html>

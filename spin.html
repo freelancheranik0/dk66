@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Spin Wheel - ZEET999</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="spin.css">
+</head>
+<body>
+    <div class="main-container">
+        <h1 class="title">লাকি স্পিন গেম! 💰</h1>
+        <div class="user-stats">
+            <p>আপনার ব্যালেন্স: <span id="balance">0</span> ৳</p>
+            <p>বাকি ফ্রি স্পিন: <span id="freeSpins">0</span></p>
+        </div>
+        <div class="spin-container">
+            <canvas id="wheelCanvas" width="500" height="500"></canvas>
+            <div class="pointer"></div>
+            <button id="spinBtn" class="spin-center-btn">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+        <p id="message" class="message"></p>
+    </div>
+    
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="resultText"></h2>
+            <p id="prizeAmount"></p>
+            <button id="closeModalBtn" class="close-modal-btn">বন্ধ করুন</button>
+        </div>
+    </div>
+    
+    <script src="spin.js"></script>
+</body>
+</html>

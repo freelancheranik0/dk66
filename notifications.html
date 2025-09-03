@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .notification-list-item {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 5px solid #ff9900;
+        }
+        .notification-list-item h4 {
+            margin-bottom: 5px;
+        }
+        .notification-list-item p {
+            font-size: 0.9em;
+            color: #bbb;
+        }
+        .notification-list-item .date {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.7em;
+            color: #777;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Notifications</h1>
+        <a href="profile.html" class="close-btn">&times;</a>
+    </div>
+
+    <div class="container">
+        <div id="notification-list">
+            <p>Loading notifications...</p>
+        </div>
+    </div>
+
+    <script>
+        // ডামি ডেটা। আপনি সার্ভার থেকে ডেটা লোড করার জন্য API তৈরি করতে পারেন।
+        const dummyNotifications = [
+            { id: 1, title: 'Welcome to our platform!', message: 'Thanks for signing up. Enjoy your gaming!', date: '2025-08-01' },
+            { id: 2, title: 'New VIP Level Unlocked!', message: 'You have reached VIP level Elite IV. You get exclusive benefits.', date: '2025-08-05' },
+        ];
+        
+        const list = document.getElementById('notification-list');
+        list.innerHTML = '';
+        if (dummyNotifications.length === 0) {
+            list.innerHTML = '<p>No new notifications.</p>';
+        } else {
+            dummyNotifications.forEach(notif => {
+                const notifElement = document.createElement('div');
+                notifElement.classList.add('notification-list-item');
+                notifElement.innerHTML = `
+                    <h4>${notif.title}</h4>
+                    <p>${notif.message}</p>
+                    <span class="date">${notif.date}</span>
+                `;
+                list.appendChild(notifElement);
+            });
+        }
+    </script>
+</body>
+</html>

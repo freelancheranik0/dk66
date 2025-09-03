@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slots</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #ff416c, #1e90ff);
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Bar Section */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 12px 16px;
+            color: #ffd700;
+            border-bottom: 2px solid #ffaa00;
+            flex-wrap: wrap;
+        }
+        .site-name {
+            font-size: 18px;
+            line-height: 1;
+            font-weight: bold;
+        }
+        .site-name span {
+            font-size: 12px;
+            font-style: italic;
+            animation: blink 1.5s infinite;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .top-bar-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .deposit-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            cursor: pointer;
+        }
+        .deposit-text {
+            font-weight: bold;
+            animation: bounce 1s infinite;
+        }
+        .balance {
+            font-size: 16px;
+        }
+        .notification-box {
+            position: relative;
+            cursor: pointer;
+            color: #ffd700;
+        }
+        .notification-box i {
+            font-size: 20px;
+        }
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #c70039;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+            border: 1px solid #ffd700;
+        }
+
+        /* Banner Slider */
+        .banner-slider {
+            width: 100%;
+            height: 200px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        .banner-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .banner-slider img.active {
+            display: block;
+        }
+
+        /* Games Sections */
+        .featured-games, .games-section {
+            padding: 20px;
+        }
+        .featured-games h2, .games-section h2 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffd700;
+            display: inline-block;
+            padding-bottom: 5px;
+            font-size: 20px;
+            width: 100%;
+        }
+        .card-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .card {
+            width: 100px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px #333;
+        }
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .card div {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #ffd700;
+        }
+        .card button {
+            margin-top: 6px;
+            background: gold;
+            border: none;
+            color: black;
+            font-weight: bold;
+            padding: 5px;
+            font-size: 12px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #222;
+        }
+        .bottom-nav a {
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            text-decoration: none;
+        }
+        .bottom-nav a.active {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .bottom-nav a i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        /* Keyframe Animations */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .card { width: 42%; }
+            .top-bar {
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+            .deposit-box {
+                align-items: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="site-name">
+            <strong>ZEET999</strong><br />
+            <span>GAMING WORLD</span>
+        </div>
+        <div class="top-bar-icons">
+            <div class="user-info">
+                <i class="fas fa-user"></i>
+                <span id="username">Guest</span>
+            </div>
+            <div class="notification-box" onclick="goToNotifications()">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count">3</span>
+            </div>
+            <div class="deposit-box" onclick="goToDeposit()">
+                <div class="deposit-text">DEPOSIT</div>
+                <div class="balance">৳<span id="balance">00</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner-slider" id="bannerSlider">
+        <img src="banner1.jpg" class="active" />
+        <img src="banner2.jpg" />
+        <img src="banner3.jpg" />
+    </div>
+
+    <div class="featured-games">
+        <h2>🏆 ফিচারড গেমস</h2>
+        <div class="card-row">
+            <div class="card"><img src="aviator.jpg" alt=""><div>Aviator</div><button onclick="playGame('aviator')">Play</button></div>
+            <div class="card"><img src="fortune-gems-2.jpg" alt=""><div>ফরচুন জেমস ২</div><button onclick="playGame('fortune-gems-2')">Play</button></div>
+            <div class="card"><img src="wild-bandito.jpg" alt=""><div>Wild Bandito</div><button onclick="playGame('wild-bandito')">Play</button></div>
+        </div>
+    </div>
+    
+    <div class="games-section">
+        <h2>🎰 সকল গেমস</h2>
+        <div class="card-row">
+            <div class="card"><img src="super-s-deluxe.jpg" alt=""><div>সুপার এস</div><button onclick="playGame('super-s')">Play</button></div>
+            <div class="card"><img src="fortune-gems-2.jpg" alt=""><div>ফরচুন জেমস ২</div><button onclick="playGame('fortune-gems-2')">Play</button></div>
+            <div class="card"><img src="aviator.jpg" alt=""><div>Aviator</div><button onclick="playGame('aviator')">Play</button></div>
+            <div class="card"><img src="boxing-king.jpg" alt=""><div>বক্সিং কিং</div><button onclick="playGame('boxing-king')">Play</button></div>
+            <div class="card"><img src="fortune-gems-3.jpg" alt=""><div>ফরচুন জেমস ৩</div><button onclick="playGame('fortune-gems-3')">Play</button></div>
+            <div class="card"><img src="fortune-king.jpg" alt=""><div>ফরচুন জেমস</div><button onclick="playGame('fortune-gems')">Play</button></div>
+            <div class="card"><img src="super-s-deluxe.jpg" alt=""><div>সুপার এস ডিলাক্স</div><button onclick="playGame('super-s-deluxe')">Play</button></div>
+            <div class="card"><img src="super-elements.jpg" alt=""><div>সুপার এলিমেন্টস</div><button onclick="playGame('super-elements')">Play</button></div>
+            <div class="card"><img src="super-s.jpg" alt=""><div>সুপার এস স্ক্র্যাচ</div><button onclick="playGame('super-s-scratch')">Play</button></div>
+            <div class="card"><img src="fortune-gems-3.jpg" alt=""><div>ফরচুন ক্যাসেল</div><button onclick="playGame('fortune-castle')">Play</button></div>
+            <div class="card"><img src="ga-wheelme.jpg" alt=""><div>Mega Wheel</div><button onclick="playGame('ga-wheelme')">Play</button></div>
+            <div class="card"><img src="fruit-bonanza.jpg" alt=""><div>ফলের বনানজা</div><button onclick="playGame('fruit-bonanza')">Play</button></div>
+            <div class="card"><img src="#" alt=""><div>বন্য বাউন্টি শোডাউন</div><button onclick="playGame('wild-bounty-showdown')">Play</button></div>
+            <div class="card"><img src="#" alt=""><div>Crazy Time</div><button onclick="playGame('crazy-time')">Play</button></div>
+            <div class="card"><img src="magic-s-wild-lock.jpg" alt=""><div>ম্যাজিক এস ওয়াইল্ড লক</div><button onclick="playGame('magic-s-wild-lock')">Play</button></div>
+            <div class="card"><img src="money-kissing.jpg" alt=""><div>মানি কিসিং এক্সপান্ড বেটস</div><button onclick="playGame('money-kissing')">Play</button></div>
+            <div class="card"><img src="#" alt=""><div>Baccarat</div><button onclick="playGame('accarabt')">Play</button></div>
+            <div class="card"><img src="#" alt=""><div>লাকি জাগুয়ার</div><button onclick="playGame('lucky-jaguar')">Play</button></div>
+            <div class="card"><img src="3coin-volcano.jpg" alt=""><div>৩ কয়েন আগ্নেয়গিরি</div><button onclick="playGame('3coin-volcano')">Play</button></div>
+            <div class="card"><img src="777-classi.jpg" alt=""><div>৭৭৭-ক্লাসিক স্টাইল</div><button onclick="playGame('777-classic')">Play</button></div>
+            <div class="card"><img src="wildfire-wins.jpg" alt=""><div>ওয়াইল্ডফায়ার উইন্স</div><button onclick="playGame('wildfire-wins')">Play</button></div>
+            <div class="card"><img src="wild-bandito.jpg" alt=""><div>Wild Bandito</div><button onclick="playGame('wild-bandito')">Play</button></div>
+            <div class="card"><img src="#" alt=""><div>ফরচুন কিং জ্যাকপট</div><button onclick="playGame('fortune-king-jackpot')">Play</button></div>
+            <div class="card"><img src="super-s-joker.jpg" alt=""><div>সুপার এস জোকার</div><button onclick="playGame('super-s-joker')">Play</button></div>
+            <div class="card"><img src="jetx.jpg" alt=""><div>JetX</div><button onclick="playGame('jetx')">Play</button></div>
+            <div class="card"><img src="#" alt=""><div>মানি পট</div><button onclick="playGame('money-pot')">Play</button></div>
+            <div class="card"><img src="ali-baba.jpg" alt=""><div>আলি বাবা</div><button onclick="playGame('ali-baba')">Play</button></div>
+            <div class="card"><img src="magic-s-wild-lock.jpg" alt=""><div>টাকা আসছে</div><button onclick="playGame('taka-asche')">Play</button></div>
+            <div class="card"><img src="jackpot-joker.jpg" alt=""><div>জ্যাকপট জোকার</div><button onclick="playGame('jackpot-joker')">Play</button></div>
+            <div class="card"><img src="mega-s.jpg" alt=""><div>মেগা এস</div><button onclick="playGame('mega-s')">Play</button></div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="menu.html"><i class="fas fa-bars"></i><br>Menu</a>
+        <a href="casino.html"><i class="fas fa-dice-one"></i><br>Casino</a>
+        <a href="slots.html" class="active"><i class="fas fa-gem"></i><br>Slots</a>
+        <a href="deposit.html"><i class="fas fa-wallet"></i><br>Deposit</a>
+        <a href="profile.html"><i class="fas fa-user"></i><br>Profile</a>
+    </div>
+
+    <script>
+        document.getElementById('username').innerText = localStorage.getItem('username') || 'Guest';
+        document.getElementById('balance').innerText = localStorage.getItem('balance') || '00';
+
+        function goToDeposit() {
+            window.location.href = 'deposit.html';
+        }
+
+        function goToNotifications() {
+            alert('You have 3 new notifications!');
+        }
+
+        function logout() {
+            localStorage.clear();
+            alert('Logged out');
+            window.location.href = 'login.html';
+        }
+
+        function playGame(game) {
+            window.location.href = game + '.html';
+        }
+        
+        const banners = document.querySelectorAll("#bannerSlider img");
+        let current = 0;
+        setInterval(() => {
+            banners[current].classList.remove("active");
+            current = (current + 1) % banners.length;
+            banners[current].classList.add("active");
+        }, 3000);
+    </script>
+</body>
+</html>

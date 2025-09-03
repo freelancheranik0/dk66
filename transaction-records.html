@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Records</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .transaction-list-item {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .transaction-list-item .details {
+            display: flex;
+            flex-direction: column;
+        }
+        .transaction-list-item .amount {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .transaction-list-item .date {
+            font-size: 0.8em;
+            color: #bbb;
+        }
+        .transaction-list-item .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .status-completed {
+            background-color: #28a745;
+        }
+        .status-pending {
+            background-color: #ffc107;
+        }
+        .status-failed {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Transaction Records</h1>
+        <a href="profile.html" class="close-btn">&times;</a>
+    </div>
+
+    <div class="container">
+        <div id="transaction-list">
+            <p>Loading transactions...</p>
+        </div>
+    </div>
+
+    <script>
+        async function fetchTransactions() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'index.html';
+                return;
+            }
+            try {
+                const response = await fetch('http://localhost:5000/api/transactions', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch transactions.');
+                }
+                const transactions = await response.json();
+                
+                const list = document.getElementById('transaction-list');
+                list.innerHTML = '';
+                if (transactions.length === 0) {
+                    list.innerHTML = '<p>No transactions found.</p>';
+                    return;
+                }
+                
+                transactions.forEach(tx => {
+                    const txElement = document.createElement('div');
+                    txElement.classList.add('transaction-list-item');
+                    txElement.innerHTML = `
+                        <div class="details">
+                            <span class="amount">৳ ${tx.amount.toFixed(2)} (${tx.type})</span>
+                            <span class="date">${new Date(tx.createdAt).toLocaleString()}</span>
+                        </div>
+                        <span class="status status-${tx.status.toLowerCase()}">${tx.status}</span>
+                    `;
+                    list.appendChild(txElement);
+                });
+            } catch (error) {
+                console.error('Error fetching transactions:', error);
+                document.getElementById('transaction-list').innerHTML = `<p style="color:red;">Error loading data: ${error.message}</p>`;
+            }
+        }
+        
+        fetchTransactions();
+    </script>
+</body>
+</html>

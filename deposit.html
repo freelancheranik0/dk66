@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>জমা দিন</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="deposit.css" />
+</head>
+<body>
+
+    <div class="container">
+        <h2><i class="fas fa-wallet"></i> জমা দিন</h2>
+
+        <div class="section">
+            <h3>আমানতের মোড</h3>
+            <div class="options" id="modeOptions">
+                <div class="option active" data-mode="Bkash">
+                    <img src="bkash.png" alt="Bkash" />
+                    Bkash
+                </div>
+                <div class="option" data-mode="Nagad">
+                    <img src="nagad.png" alt="Nagad" />
+                    Nagad
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>পেমেন্ট চ্যানেল</h3>
+            <div class="options" id="channelOptions">
+                <div class="option active">MJLPAY</div>
+                <div class="option">SU77PAY</div>
+                <div class="option">GTPAY</div>
+                <div class="option">TKPAY</div>
+                <div class="option">HRPAY</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>জমা পরিমাণ</h3>
+            <div class="amounts" id="presetAmounts">
+                <div class="amount-btn">100</div>
+                <div class="amount-btn">200</div>
+                <div class="amount-btn">500</div>
+                <div class="amount-btn">1000</div>
+                <div class="amount-btn">3000</div>
+                <div class="amount-btn">5000</div>
+                <div class="amount-btn">8000</div>
+                <div class="amount-btn">10000</div>
+                <div class="amount-btn">25000</div>
+            </div>
+            <input type="number" id="customAmount" placeholder="৳ 100 - 25000" min="100" max="25000" />
+            <p class="warning">*সর্বনিম্ন পরিমাণ: ৳100 , সর্বোচ্চ পরিমাণ: ৳25,000</p>
+        </div>
+
+        <div class="section">
+            <button class="confirm-btn" onclick="submitDeposit()">নিশ্চিত করুন</button>
+        </div>
+    </div>
+
+    <script>
+        // মোড সিলেক্টর
+        document.querySelectorAll('#modeOptions .option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#modeOptions .option').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // চ্যানেল সিলেক্টর
+        document.querySelectorAll('#channelOptions .option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#channelOptions .option').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Amount বাটন ক্লিক
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('customAmount').value = btn.innerText;
+            });
+        });
+
+        // সাবমিট ফাংশন
+        async function submitDeposit() {
+            const method = document.querySelector('#modeOptions .option.active')?.dataset.mode || '';
+            const channel = document.querySelector('#channelOptions .option.active')?.innerText || '';
+            const amount = parseInt(document.getElementById('customAmount').value);
+
+            if (!amount || amount < 100 || amount > 25000) {
+                alert("জমার পরিমাণ সঠিক নয় (৳100 - 25,000)।");
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    alert('You need to be logged in to deposit.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                
+                // এই লাইনটি পরিবর্তন করা হয়েছে: এটি টাকার পরিমাণ এবং পদ্ধতি URL-এর মাধ্যমে পাঠাবে
+                window.location.href = `payment.html?method=${method}&channel=${channel}&amount=${amount}`;
+
+            } catch (error) {
+                console.error('An unexpected error occurred:', error);
+                alert('An unexpected error occurred. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

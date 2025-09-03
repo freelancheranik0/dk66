@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Info</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .info-card {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .info-card h3 {
+            margin-bottom: 20px;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #444;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-item span:first-child {
+            font-weight: bold;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Personal Info</h1>
+        <a href="profile.html" class="close-btn">&times;</a>
+    </div>
+
+    <div class="container">
+        <div class="info-card">
+            <h3>Your Profile</h3>
+            <div class="info-item">
+                <span>Full Name:</span>
+                <span id="info-fullname">Loading...</span>
+            </div>
+            <div class="info-item">
+                <span>Username:</span>
+                <span id="info-username">Loading...</span>
+            </div>
+            <div class="info-item">
+                <span>Email:</span>
+                <span id="info-email">Loading...</span>
+            </div>
+            <div class="info-item">
+                <span>Signup Date:</span>
+                <span id="info-signup-date">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchPersonalInfo() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'index.html';
+                return;
+            }
+            try {
+                const response = await fetch('http://localhost:5000/api/profile', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) throw new Error('Failed to fetch personal info.');
+                const user = await response.json();
+                document.getElementById('info-fullname').innerText = user.fullName;
+                document.getElementById('info-username').innerText = user.username;
+                document.getElementById('info-email').innerText = user.email;
+                document.getElementById('info-signup-date').innerText = new Date(user.signupDate).toLocaleDateString('en-GB');
+            } catch (error) {
+                console.error('Error fetching personal info:', error);
+            }
+        }
+        fetchPersonalInfo();
+    </script>
+</body>
+</html>

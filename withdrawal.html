@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>উত্তোলন</title>
+    <!-- Tailwind CSS CDN for a modern and responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for the message box */
+        .message-box {
+            display: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .message-success {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+        .message-error {
+            background-color: #f44336; /* Red */
+            color: white;
+        }
+        .message-box.show {
+            opacity: 1;
+        }
+        /* Spinner animation */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Custom gradient for wallet card */
+        .nagad-card {
+            background-image: linear-gradient(135deg, #FF6600, #ff8433);
+        }
+        .bkash-card {
+            background-image: linear-gradient(135deg, #E2136E, #d83d8a);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white min-h-screen flex items-center justify-center font-sans">
+    <div class="bg-gray-900 p-8 md:p-12 rounded-2xl shadow-2xl w-full max-w-md mx-4">
+        <!-- Header Section -->
+        <div class="flex items-center justify-between mb-6">
+            <a href="#" class="text-gray-400 text-xl hover:text-gray-100 transition-colors">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            <h1 class="text-3xl font-bold text-gray-200">উত্তোলন</h1>
+            <a href="#" class="text-gray-400 text-xl hover:text-gray-100 transition-colors">
+                <i class="fas fa-plus"></i>
+            </a>
+        </div>
+        
+        <!-- Payment Method Tabs -->
+        <div class="flex justify-between items-center mb-6 border-b-2 border-gray-700/50">
+            <button id="nagadTab" class="w-1/2 p-4 text-center font-bold text-gray-400 border-b-2 border-transparent transition-all duration-300 ease-in-out hover:text-white">
+                <div class="flex items-center justify-center space-x-2">
+                    <img src="https://placehold.co/32x32/FF6600/FFFFFF?text=N" alt="Nagad" class="w-8 h-8 rounded-lg">
+                    <span>নগদ</span>
+                </div>
+            </button>
+            <button id="bkashTab" class="w-1/2 p-4 text-center font-bold text-gray-400 border-b-2 border-transparent transition-all duration-300 ease-in-out hover:text-white">
+                <div class="flex items-center justify-center space-x-2">
+                    <img src="https://placehold.co/32x32/E2136E/FFFFFF?text=B" alt="bKash" class="w-8 h-8 rounded-lg">
+                    <span>বিকাশ</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="content">
+            <!-- Balance Display -->
+            <div class="bg-gray-800 p-6 rounded-xl mb-6 shadow-inner border border-green-500/20">
+                <p class="text-gray-400 text-sm mb-1">আপনার বর্তমান ব্যালেন্স:</p>
+                <div class="flex items-center justify-center space-x-2">
+                    <span id="balanceDisplay" class="text-4xl font-extrabold text-green-400">৳0.00</span>
+                </div>
+            </div>
+
+            <!-- Registered Wallet Display -->
+            <div id="walletCardContainer" class="rounded-xl p-6 mb-6 shadow-lg transform transition-all duration-500 ease-in-out nagad-card">
+                <p class="text-sm font-bold opacity-80 mb-2">নিবন্ধিত ই-ওয়ালেট</p>
+                <div class="text-2xl font-bold">
+                    <span id="walletNumberDisplay">ওয়ালেট নম্বর যুক্ত করুন</span>
+                </div>
+            </div>
+
+            <!-- Wallet Setup Form -->
+            <form id="walletSetupForm" class="space-y-6">
+                <!-- Wallet Number Input -->
+                <div>
+                    <label for="walletNumber" class="block text-sm font-medium text-gray-400 mb-2">ওয়ালেট নম্বর</label>
+                    <input type="text" id="walletNumber" name="walletNumber" placeholder="উদাহরণ: 01712345678" class="w-full p-3 bg-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors text-gray-300" required>
+                </div>
+                <!-- Transaction Password Input -->
+                <div>
+                    <label for="transactionPassword" class="block text-sm font-medium text-gray-400 mb-2">ট্রানজেকশন পাসওয়ার্ড</label>
+                    <input type="password" id="transactionPassword" name="transactionPassword" placeholder="আপনার ট্রানজেকশন পাসওয়ার্ড" class="w-full p-3 bg-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors text-gray-300" required>
+                </div>
+                <!-- Set Wallet Button -->
+                <button type="submit" id="setWalletButton" class="w-full py-3 px-4 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg flex items-center justify-center">
+                    ওয়ালেট নম্বর যুক্ত করুন
+                </button>
+            </form>
+
+            <!-- Withdrawal Form (Initially hidden) -->
+            <form id="withdrawalForm" class="space-y-6" style="display:none;">
+                <!-- Amount Input -->
+                <div>
+                    <label for="withdrawalAmount" class="block text-sm font-medium text-gray-400 mb-2">টাকার পরিমাণ (সর্বনিম্ন ৳500)</label>
+                    <input type="number" id="withdrawalAmount" name="withdrawalAmount" placeholder="উদাহরণ: 500" class="w-full p-3 bg-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors text-gray-300" required>
+                </div>
+                <!-- Transaction Password Input for Withdrawal -->
+                <div>
+                    <label for="withdrawalTransactionPassword" class="block text-sm font-medium text-gray-400 mb-2">ট্রানজেকশন পাসওয়ার্ড</label>
+                    <input type="password" id="withdrawalTransactionPassword" name="withdrawalTransactionPassword" placeholder="আপনার ট্রানজেকশন পাসওয়ার্ড" class="w-full p-3 bg-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors text-gray-300" required>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitButton" class="w-full py-3 px-4 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg flex items-center justify-center">
+                    টাকা উত্তোলন করুন
+                </button>
+            </form>
+
+            <!-- Message Box for Success/Error -->
+            <div id="messageBox" class="message-box"></div>
+        </div>
+    </div>
+
+    <script>
+        // Get references to elements
+        const walletSetupForm = document.getElementById('walletSetupForm');
+        const withdrawalForm = document.getElementById('withdrawalForm');
+        const balanceDisplay = document.getElementById('balanceDisplay');
+        const withdrawalAmountInput = document.getElementById('withdrawalAmount');
+        const walletNumberInput = document.getElementById('walletNumber');
+        const transactionPasswordInput = document.getElementById('transactionPassword');
+        const withdrawalTransactionPasswordInput = document.getElementById('withdrawalTransactionPassword');
+        const messageBox = document.getElementById('messageBox');
+        const setWalletButton = document.getElementById('setWalletButton');
+        const submitButton = document.getElementById('submitButton');
+        const nagadTab = document.getElementById('nagadTab');
+        const bkashTab = document.getElementById('bkashTab');
+        const walletCardContainer = document.getElementById('walletCardContainer');
+        const walletNumberDisplay = document.getElementById('walletNumberDisplay');
+
+        // The URL of your Node.js server
+        const API_URL = 'http://localhost:5000/api';
+
+        // Retrieve the JWT token from localStorage. You need to set this after a successful login.
+        const token = localStorage.getItem('token');
+        if (!token) {
+            // Redirect to login page if no token is found
+            window.location.href = '/login.html';
+        }
+
+        // Initial state
+        let selectedWallet = 'nagad';
+
+        // Function to update the balance display
+        function updateBalanceDisplay(balance) {
+            balanceDisplay.textContent = `৳${balance.toFixed(2)}`;
+        }
+
+        // Function to fetch user balance from the server
+        async function fetchUserBalance() {
+            balanceDisplay.textContent = 'লোডিং...';
+            try {
+                const response = await fetch(`${API_URL}/balance`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    updateBalanceDisplay(data.balance);
+                } else {
+                    showMessage(data.message, false);
+                    balanceDisplay.textContent = 'ব্যালেন্স লোড করা যায়নি';
+                }
+            } catch (error) {
+                console.error('Failed to fetch balance:', error);
+                balanceDisplay.textContent = 'ব্যালেন্স লোড করা যায়নি';
+                showMessage("ব্যালেন্স লোড করতে সমস্যা হয়েছে।", false);
+            }
+        }
+
+        // Function to show a message to the user
+        function showMessage(message, isSuccess) {
+            messageBox.textContent = message;
+            messageBox.classList.remove('message-success', 'message-error');
+            messageBox.classList.add(isSuccess ? 'message-success' : 'message-error');
+            messageBox.style.display = 'block';
+            setTimeout(() => {
+                messageBox.classList.add('show');
+            }, 10);
+        }
+
+        // Function to hide the message box
+        function hideMessage() {
+            messageBox.classList.remove('show');
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 300);
+        }
+
+        // Function to update the displayed wallet card
+        function updateWalletDisplay(walletType, walletNumber) {
+            selectedWallet = walletType;
+            const lastFourDigits = walletNumber ? walletNumber.slice(-4) : '';
+            const hiddenNumber = '****-****-';
+            const displayValue = walletNumber ? hiddenNumber + lastFourDigits : 'ওয়ালেট নম্বর যুক্ত করুন';
+            
+            // Update UI based on selected wallet
+            if (walletType === 'nagad') {
+                nagadTab.classList.add('border-green-500', 'text-white');
+                bkashTab.classList.remove('border-pink-500', 'text-white');
+                walletCardContainer.classList.add('nagad-card');
+                walletCardContainer.classList.remove('bkash-card');
+            } else {
+                bkashTab.classList.add('border-pink-500', 'text-white');
+                nagadTab.classList.remove('border-green-500', 'text-white');
+                walletCardContainer.classList.add('bkash-card');
+                walletCardContainer.classList.remove('nagad-card');
+            }
+            walletNumberDisplay.textContent = displayValue;
+        }
+
+        // Add event listeners for payment method tabs
+        nagadTab.addEventListener('click', () => {
+            updateWalletDisplay('nagad', walletNumberInput.value);
+        });
+        bkashTab.addEventListener('click', () => {
+            updateWalletDisplay('bkash', walletNumberInput.value);
+        });
+
+        // Add event listener for wallet number input
+        walletNumberInput.addEventListener('input', (e) => {
+            updateWalletDisplay(selectedWallet, e.target.value);
+        });
+
+        // Event listener for setting the wallet
+        walletSetupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideMessage();
+
+            const walletNumber = walletNumberInput.value.trim();
+            const transactionPassword = transactionPasswordInput.value.trim();
+
+            if (walletNumber === '' || !/^(01|\+8801)[0-9]{9,10}$/.test(walletNumber)) {
+                showMessage("সঠিক ওয়ালেট নম্বর প্রদান করুন।", false);
+                return;
+            }
+
+            if (transactionPassword === '') {
+                showMessage("ট্রানজেকশন পাসওয়ার্ড প্রবেশ করান।", false);
+                return;
+            }
+            
+            // Show a loading state
+            setWalletButton.innerHTML = `<div class="spinner"></div>`;
+            setWalletButton.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/set-wallet`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}` 
+                    },
+                    body: JSON.stringify({ walletNumber, transactionPassword })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Hide setup form and show withdrawal form
+                    walletSetupForm.style.display = 'none';
+                    withdrawalForm.style.display = 'block';
+
+                    showMessage(data.message, true);
+                } else {
+                    showMessage(data.message, false);
+                }
+            } catch (error) {
+                console.error('Failed to set wallet:', error);
+                showMessage("ওয়ালেট নম্বর যুক্ত করতে সমস্যা হয়েছে।", false);
+            } finally {
+                setWalletButton.innerHTML = "ওয়ালেট নম্বর যুক্ত করুন";
+                setWalletButton.disabled = false;
+            }
+        });
+
+        // Add event listener for form submission
+        withdrawalForm.addEventListener('submit', async function(e) {
+            e.preventDefault(); // Prevent default form submission
+            hideMessage(); // Hide previous messages
+
+            const withdrawalAmount = parseFloat(withdrawalAmountInput.value);
+            const withdrawalTransactionPassword = withdrawalTransactionPasswordInput.value.trim();
+            
+            // Show a loading state on the button
+            submitButton.innerHTML = `<div class="spinner"></div>`;
+            submitButton.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/withdraw`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ amount: withdrawalAmount, transactionPassword: withdrawalTransactionPassword })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    updateBalanceDisplay(data.newBalance);
+                    showMessage(data.message, true);
+                    withdrawalAmountInput.value = '';
+                } else {
+                    showMessage(data.message, false);
+                }
+            } catch (error) {
+                console.error('Failed to withdraw:', error);
+                showMessage("উত্তোলনে সমস্যা হয়েছে।", false);
+            } finally {
+                submitButton.innerHTML = "টাকা উত্তোলন করুন";
+                submitButton.disabled = false;
+            }
+        });
+
+        // Initial display updates on page load
+        fetchUserBalance();
+        updateWalletDisplay(selectedWallet, '');
+    </script>
+</body>
+</html>
